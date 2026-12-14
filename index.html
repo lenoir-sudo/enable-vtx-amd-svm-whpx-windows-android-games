@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>تفعيل VT-x وAMD SVM ومنصة WHPX في ويندوز لأجل تشغيل العاب الاندرويد بدون محاكي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Readex Pro', 'Segoe UI', sans-serif;
+            line-height: 1.9;
+            color: #262626;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 36px 16px;
+            direction: rtl;
+            text-align: right;
+        }
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 42px 46px;
+            border-radius: 0; border: none; box-shadow: none; padding: 24px 16px;
+        }
+        h1 { color: #171717; font-size: 2.05rem; letter-spacing: -0.01em; line-height: 1.4; }
+        h2 { color: #404040; font-size: 1.42rem; margin-top: 34px; margin-bottom: 12px; }
+        h3 { color: #525252; font-size: 1.2rem; margin-top: 24px; margin-bottom: 10px; }
+        p { font-size: 1.08rem; margin: 0 0 16px 0; }
+        ul, ol { margin: 0 0 20px 0; padding-right: 22px; }
+        li { font-size: 1.06rem; margin-bottom: 10px; }
+        a { color: #b91c1c; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+        a:hover { color: #991b1b; }
+        code { background: #f5f5f5; padding: 2px 7px; border-radius: 5px; font-size: 0.94rem; }
+        @media (max-width: 640px) {
+            main { padding: 26px 20px; }
+            h1 { font-size: 1.55rem; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p>تثبّت برنامج Google Play Games على حاسوبك بحماس، فتفاجأ برسالة جافة تخبرك بأن المحاكاة الافتراضية العتادية معطلة، أو بأن منصة مراقب الآلات الافتراضية في ويندوز غير مفعلة. يظن الكثيرون في تلك اللحظة أن الجهاز غير صالح للألعاب، بينما الحقيقة أن ميزة موجودة أصلاً داخل شريحة المعالج مغلقة من إعدادات اللوحة الأم أو غير مفعلة داخل ميزات ويندوز الاختيارية. تجهيز هذه الطبقة التقنية هو البوابة الإلزامية من أجل تشغيل العاب الاندرويد بدون محاكي تقليدي عبر المنصة الرسمية لجوجل.</p>
+<p>دعنا نفكك هذه الإعدادات خطوة بخطوة بوضوح، من فحص الجاهزية داخل النظام وصولاً إلى تغيير الإعداد داخل قوائم UEFI دون تخمين أو عبث بخيارات خطرة.</p>
+<h2>التحقق من دعم المعالج وتعارض الحماية قبل دخول BIOS</h2>
+<p>قبل إعادة تشغيل الحاسوب والبحث في قوائم اللوحة الأم، تأكد أولاً من أن عتاد جهازك يستوفي الشروط الأساسية التي يفرضها محرك جوجل. افتح مدير المهام في ويندوز بالضغط على <code>Ctrl + Shift + Esc</code>، ثم انتقل إلى تبويب الأداء (<code>Performance</code>) واختر المعالج (<code>CPU</code>). ستجد في أسفل اليمين مؤشراً بعنوان المحاكاة الافتراضية (<code>Virtualization</code>): إذا قرأت كلمة <code>Disabled</code> فهذا يعني أنك بحاجة لتفعيلها من BIOS، وإذا قرأت <code>Enabled</code> فالعقدة غالباً في إعدادات ويندوز أو في بقية مواصفات العتاد.</p>
+<p>في التبويب نفسه، تأكد من وجود 4 أنوية فيزيائية على الأقل (<code>Cores: 4</code> أو أكثر، وليس مجرد 4 معالجات منطقية <code>Logical processors</code>). كما يجب أن يعمل الجهاز بنظام ويندوز 10 بإصدار v2004 فأحدث، وبذاكرة عشوائية 8 جيجابايت كحد أدنى، وبطاقة رسوميات Intel UHD Graphics 630 فأعلى، مع وجود قرص SSD يوفر مساحة فارغة لا تقل عن 10 جيجابايت. وتأكد أنك مسجل الدخول بحساب يمتلك صلاحيات المسؤول (<code>Windows Admin</code>)، لأن تثبيت بيئة المحاكاة وتعديل مكونات Hypervisor لا ينجحان بحساب مستخدم قياسي.</p>
+<h2>مسار التفعيل داخل واجهة UEFI في معالجات Intel وAMD</h2>
+<p>للدخول إلى إعدادات اللوحة الأم بأمان دون سباق مع سرعة الإقلاع، اضغط مطولاً على مفتاح <code>Shift</code> أثناء النقر على زر إعادة التشغيل داخل قائمة ابدأ في ويندوز. عند ظهور الشاشة الزرقاء، اختر <code>Troubleshoot</code> ثم <code>Advanced options</code> ثم <code>UEFI Firmware Settings</code> واضغط على إعادة التشغيل؛ سينقلك النظام مباشرة إلى واجهة UEFI.</p>
+<p>تختلف التسمية من مصنّع إلى آخر تبعاً لنوع المعالج، لكنها تنحصر في مسارات معروفة:</p>
+<ul>
+<li><strong>على معالجات Intel</strong>: ابحث عن خيار <code>Intel Virtualization Technology</code> أو <code>Intel VT-x</code> أو <code>Vanderpool Technology</code>. في لوحات ASUS وMSI وGigabyte يقع غالباً تحت قائمة <code>Advanced</code> ثم <code>CPU Configuration</code> أو داخل إعدادات المعالج المتقدمة في تبويب <code>OC</code>. في حواسيب Dell وHP وLenovo المحمولة، يظهر عادة ضمن قائمة <code>Security</code> أو <code>Configuration</code> تحت اسم <code>Virtualization Technology</code>.</li>
+<li><strong>على معالجات AMD</strong>: ابحث عن خيار <code>SVM Mode</code> (اختصار Secure Virtual Machine). تجده غالباً في المسار <code>Advanced</code> ثم <code>CPU Configuration</code> أو تحت <code>Overclocking</code> ثم <code>CPU Features</code> في لوحات MSI، وأحياناً باسم <code>AMD-V</code> في الحواسيب المحمولة.</li>
+</ul>
+<p>حوّل قيمة الخيار من <code>Disabled</code> إلى <code>Enabled</code>، ثم انتقل إلى قائمة الخروج واختر حفظ التغييرات وإعادة التشغيل (<code>Save Changes & Exit</code>). لا تغيّر إعدادات الفولتية أو تردد الذاكرة أثناء وجودك هناك إذا لم تكن خبيراً بها.</p>
+<h2>تفعيل Windows Hypervisor Platform ومنصة تشغيل العاب الاندرويد بدون محاكي</h2>
+<p>بعد العودة إلى سطح المكتب والتأكد في مدير المهام من تحول حالة المحاكاة إلى <code>Enabled</code>، تأتي الخطوة الثانية الخاصة بنظام ويندوز. تحتاج بيئة جوجل إلى تفعيل ميزة <code>Windows Hypervisor Platform</code> (WHPX) لكي تدير الذاكرة والأنوية بالتعاون مع نواة النظام. تستطيع تفعيلها بالبحث في قائمة ابدأ عن <code>Turn Windows features on or off</code> (تشغيل ميزات Windows أو إيقاف تشغيلها)، ثم التمرير نزولاً ووضع علامة صح بجانب <code>Windows Hypervisor Platform</code> والضغط على موافق ثم إعادة التشغيل.</p>
+<p>إذا فضلت سطر الأوامر، افتح موجه الأوامر أو PowerShell بصلاحيات المسؤول ونفّذ الأمر التالي:</p>
+<p>```powershell</p>
+<p>dism.exe /Online /Enable-Feature:HypervisorPlatform /All</p>
+<p>```</p>
+<p>انتظر اكتمال التفعيل ثم أعد تشغيل الحاسوب. هذا التكامل عبر WHPX يتيح لخدمة <a href="https://play.google.com/googleplaygames" target="_blank">Google Play Games on PC</a> العمل بأمان من دون تثبيت برامج محاكاة مليئة بالتعديلات المشبوهة. وهنا يجدر باللاعب تجنب أي أدلة قديمة تقترح تفعيل ميزة <code>Virtual Machine Platform</code> بغرض تشغيل Windows Subsystem for Android (WSA) ومتجر أمازون؛ فقد انتهى الدعم الرسمي لنظام WSA ومتجر Amazon Appstore بتاريخ 5 مارس 2025، ولم يعد مساراً صالحاً أو آمناً للاستثمار فيه.</p>
+<h2>التحقق من تفعيل WHPX عبر أداة System Information وحل تعارضات الأمان</h2>
+<p>أحياناً يفعل المستخدم الميزة من قائمة ويندوز ويعيد تشغيل الجهاز، لكن المثبت يظل يشتكي من غياب مراقب الآلات الافتراضية. لمعرفة الحقيقة بسرعة، افتح موجه الأوامر واكتب <code>systeminfo</code> أو افتح أداة <code>msinfo32</code> وراجع السطور الأخيرة تحت عنوان <code>Hyper-V Requirements</code>. إذا ظهر السطر <code>A hypervisor has been detected</code> فهذا يؤكد أن طبقة المحاكاة نشطة على مستوى النظام؛ وإن لم يظهر رغم تفعيل WHPX وVT-x/SVM، فتحقق من وجود أي برنامج مضاد فيروسات طرف ثالث يفعّل ميزة محاكاة عتادية حصرية (Hardware-Assisted Virtualization) داخل إعداداته، لأن بعض برامج الحماية تحتكر تعليمات VT-x وتمنع ويندوز من مشاركتها.</p>
+<p>كذلك انتبه عند استخدام سطر الأوامر إلى قيمة الإقلاع <code>hypervisorlaunchtype</code>. افتح موجه الأوامر كمسؤول ونفّذ <code>bcdedit /enum</code>؛ تأكد من أن السطر الخاص بـ <code>hypervisorlaunchtype</code> مضبوط على <code>Auto</code> وليس <code>Off</code>. إذا كان مضبوطاً على <code>Off</code> بسبب محاولة سابقة لتشغيل محاكي قديم، أعده إلى الوضع التلقائي عبر الأمر <code>bcdedit /set hypervisorlaunchtype Auto</code> ثم أعد تشغيل الحاسوب فوراً.</p>
+<h2>بدائل فورية إذا رفضت اللوحة الأم التفعيل أو قُيّد الحساب</h2>
+<p>ماذا تفعل إذا وجدت في حاسوب العمل أن خيارات BIOS مقفلة بكلمة مرور إدارية، أو اكتشفت أن المعالج قديم ولا يضم 4 أنوية فيزيائية أو يفتقر إلى Intel UHD 630 وقرص SSD بمساحة 10 جيجابايت؟ تذكر أيضاً قيداً حاسماً تذكره <a href="https://support.google.com/googleplaygamesonpc/" target="_blank">صفحة مساعدة Google Play Games الرسمية</a>: التطبيق يعمل في أكثر من 130 دولة بما فيها الدول العربية عبر حساب جوجل الشخصي مع مزامنة سحابية ودعم لأذرع Xbox وPlayStation، لكنه يقتصر على كتالوج المتجر المنقّى ولا يقبل حزم APK خارجية، كما يرتبط فقط بأول مستخدم ويندوز ثبّته على الحاسوب.</p>
+<p>عند تعذر أي من هذه الشروط، لا تضطر إلى التراجع نحو المحاكيات الثقيلة؛ فما زال أمامك خياران يعرضان ألعاب هاتفك مباشرة على الشاشة الكبيرة دون تشغيل نظام افتراضي على الحاسوب أصلاً:</p>
+<ol>
+<li><strong>أداة scrcpy مفتوحة المصدر</strong>: مشروع من Genymobile على GitHub ينقل شاشة الهاتف عبر USB أو Wi-Fi بلا روت وبلا حساب وبلا تطبيق مثبت على الهاتف، ويكفي تفعيل تصحيح USB. يدعم تمرير الصوت من أندرويد 11 فأحدث، ومع معاملات مثل <code>--max-size 1024</code> و<code>--max-fps 30</code> و<code>--turn-screen-off</code> تحصل على عرض خفيف تتحكم فيه بالفأرة كمحاكاة للمس (مع ملاحظة غياب تعيين أزرار التصويب التلقائي).</li>
+<li><strong>Microsoft Phone Link (<code>ربط الهاتف</code>) + <code>Link to Windows</code></strong>: مثالي لألعاب الورق والألغاز والاستراتيجية، يعمل على هواتف أندرويد 9 و10 فأحدث (ومثبت مسبقاً في هواتف سامسونغ غالباً)، يقترن عبر رمز QR على نفس شبكة Wi-Fi، ويمكن التحكم في صوته عبر <code>Phone Link -> Features -> Apps</code>.</li>
+</ol>
+<p>لتسهيل مقارنة خطوات التجهيز والاختيار الصحيح حسب إمكانات جهازك، راجع صفحة <a href="https://tganj.com/play-android-games-computer-without-emulator/" target="_blank">إعداد متطلبات تشغيل العاب الاندرويد بدون محاكي</a> التي ترتب المتطلبات خطوة بخطوة.</p>
+<h2>التحقق النهائي بعد إعادة الإقلاع</h2>
+<p>بمجرد تفعيل <code>VT-x</code> أو <code>SVM</code> داخل BIOS، وتشغيل <code>Windows Hypervisor Platform</code> بصلاحيات المسؤول على ويندوز، تصبح طبقة العتاد جاهزة لاستقبال مثبت جوجل دون رسائل خطأ مبهمة. ومع إدراكك للبدائل الجاهزة عند غياب العتاد الكافي مثل <code>scrcpy</code> و<code>ربط الهاتف</code>، لن تصطدم بعد الآن بجدار متطلبات التشغيل، وستصل إلى هدفك في تشغيل العاب الاندرويد بدون محاكي باستقرار تام وأمان مضمون.</p>
+    </main>
+</body>
+</html>
